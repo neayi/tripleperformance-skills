@@ -2,6 +2,12 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage [sémantique](https://semver.org/lang/fr/).
 
+## 0.3.3 - 2026-12-04
+
+### Ajouté
+
+- `video-youtube` : champs `Département` et `Adresse` du modèle Vidéo (lieu de tournage), ajoutés au modèle et au formulaire sur le wiki.
+
 ## 0.3.2 - 2026-11-26
 
 ### Modifié

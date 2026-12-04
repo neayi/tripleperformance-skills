@@ -64,6 +64,8 @@ Vérifie qu'aucune autre page ne porte déjà ce titre : `python3 ${CLAUDE_PLUGI
 | Durée = <N> minutes
 | Production =
 | Vidéo = https://www.youtube.com/watch?v=<id>
+| Département =
+| Adresse =
 | Mots-clés = <Mot-clé 1>, <Mot-clé 2>, ...
 | Résumé = <résumé>
 }}
@@ -80,6 +82,7 @@ Règles champ par champ :
 - **Date de mise en ligne** : `date` de `video.json` (`YYYY-MM-DD`).
 - **Durée** : `duree` de `video.json` (ex. `199 minutes`).
 - **Vidéo** : URL au format `https://www.youtube.com/watch?v=<id>`, jamais `youtu.be` ni paramètres en plus.
+- **Département**, **Adresse** : lieu de tournage (souvent la ferme visitée), seulement s'il est clairement donné par le titre, la description ou la vidéo ; sinon laisse vides. `Département` est le titre exact de la page du département (`Gers (département)`, à vérifier avec `search.py --exists`) ; `Adresse` est la commune avec son code postal (`32000 Auch`) ou l'adresse complète. Une page avec une adresse mais sans `Coordonnées GPS` est rangée dans `Catégorie:Pages avec une adresse mais sans coordonnées GPS`.
 - **Mots-clés** : 5 à 10 notions agronomiques réellement traitées dans la transcription, séparées par des virgules, chacune commençant par une majuscule (`Couverts végétaux, Semis direct, Potentiel redox`). Reprends de préférence des intitulés de pages existantes du wiki (vérifie avec `python3 ${CLAUDE_PLUGIN_ROOT}/skills/recherche/scripts/search.py --exists`).
 - **Résumé** : 150 à 200 mots, en un seul paragraphe, qui résume le contenu de la transcription (pas la description YouTube). Tu peux utiliser du wikitext (gras, italique), mais pas de retour à la ligne, sans `|` ni `}}`, sans lien.
 
