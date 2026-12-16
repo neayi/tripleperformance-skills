@@ -32,6 +32,16 @@ mediawiki rename <url-page> <nouvelle-url> --reason "..."
 - Sous Windows, `python3` ouvre le raccourci du Microsoft Store au lieu de Python : remplace `python3` par `python` (ou `py`) dans toutes les commandes des skills.
 - Il n'y a pas de commande de recherche : utilise la skill `recherche` ou l'API (`action=query&list=search`).
 
+### Géolocalisation
+
+Les modèles qui situent une page (Vidéo, portraits de ferme…) utilisent les champs `Département` (`Gers (département)`, titre de la page du département), `Adresse` (`32240 Estang`) et `Coordonnées GPS` (`43.8761, -0.1043`, centre de la commune). Pour une commune française, le script de cette skill les donne d'après l'API officielle geo.api.gouv.fr et vérifie que la page du département existe :
+
+```bash
+python3 ${CLAUDE_SKILL_DIR}/scripts/commune.py "<Commune>" [--departement 32] [--cp 32240]
+```
+
+Code de sortie 2 si plusieurs communes portent ce nom (préciser le département ou le code postal), 1 si aucune.
+
 ### ImageMagick
 
 Sur ImageMagick 7 la commande est `magick` ; sur ImageMagick 6 (Debian/Ubuntu) c'est `convert`. Vérifie avec `command -v magick || command -v convert`.

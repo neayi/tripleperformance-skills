@@ -64,12 +64,15 @@ Vérifie qu'aucune autre page ne porte déjà ce titre : `python3 ${CLAUDE_PLUGI
 | Durée = <N> minutes
 | Production =
 | Vidéo = https://www.youtube.com/watch?v=<id>
-| Département =
-| Adresse =
 | Mots-clés = <Mot-clé 1>, <Mot-clé 2>, ...
 | Résumé = <résumé>
+| Département = <Nom> (département)
+| Adresse = <code postal> <Commune>
+| Coordonnées GPS = <latitude>, <longitude>
 }}
 ```
+
+Les trois derniers champs ne sont présents que si la vidéo est située (voir « Géolocalisation » ci-dessous) ; sinon, ne les écris pas.
 
 Règles champ par champ :
 
@@ -82,9 +85,25 @@ Règles champ par champ :
 - **Date de mise en ligne** : `date` de `video.json` (`YYYY-MM-DD`).
 - **Durée** : `duree` de `video.json` (ex. `199 minutes`).
 - **Vidéo** : URL au format `https://www.youtube.com/watch?v=<id>`, jamais `youtu.be` ni paramètres en plus.
-- **Département**, **Adresse** : lieu de tournage (souvent la ferme visitée), seulement s'il est clairement donné par le titre, la description ou la vidéo ; sinon laisse vides. `Département` est le titre exact de la page du département (`Gers (département)`, à vérifier avec `search.py --exists`) ; `Adresse` est la commune avec son code postal (`32000 Auch`) ou l'adresse complète. Une page avec une adresse mais sans `Coordonnées GPS` est rangée dans `Catégorie:Pages avec une adresse mais sans coordonnées GPS`.
+- **Département**, **Adresse**, **Coordonnées GPS** : voir « Géolocalisation » ci-dessous. Remplis-les ensemble : une page avec une adresse mais sans coordonnées est rangée dans `Catégorie:Pages avec une adresse mais sans coordonnées GPS`.
 - **Mots-clés** : 5 à 10 notions agronomiques réellement traitées dans la transcription, séparées par des virgules, chacune commençant par une majuscule (`Couverts végétaux, Semis direct, Potentiel redox`). Reprends de préférence des intitulés de pages existantes du wiki (vérifie avec `python3 ${CLAUDE_PLUGIN_ROOT}/skills/recherche/scripts/search.py --exists`).
 - **Résumé** : 150 à 200 mots, en un seul paragraphe, qui résume le contenu de la transcription (pas la description YouTube). Tu peux utiliser du wikitext (gras, italique), mais pas de retour à la ligne, sans `|` ni `}}`, sans lien.
+
+### Géolocalisation
+
+Renseigne le lieu **uniquement quand la vidéo est explicitement située** : le titre, la description ou la transcription nomment la commune où se trouve la ferme, l'essai ou le lieu de tournage (« chez Christian Abadie à Estang », « on est sur la ferme du lycée de Mirecourt »). Ces champs placent la vidéo sur la carte du wiki et renseignent `Est dans le département`.
+
+- Ne déduis pas un lieu : le siège d'une entreprise, d'un organisme ou de la chaîne n'est pas le lieu de la vidéo ; une salle de conférence ou un salon ne compte que si la vidéo parle de ce territoire.
+- **Commune connue** (en France) : lance le script de la skill `conventions` et reprends ses trois lignes telles quelles :
+
+  ```bash
+  python3 ${CLAUDE_PLUGIN_ROOT}/skills/conventions/scripts/commune.py "<Commune>" [--departement <code>]
+  ```
+
+  Code de sortie 2 : plusieurs communes portent ce nom ; précise avec `--departement` (ou `--cp`) d'après les indices de la vidéo, sinon demande à l'utilisateur. Le script signale si la page du département n'existe pas sur le wiki : dans ce cas, n'écris pas le champ `Département`.
+- **Seul le département est connu** (« agriculteur dans le Gers ») : renseigne seulement `Département = Gers (département)`, ni adresse ni coordonnées. Vérifie la page avec `search.py --exists`.
+- **Hors de France** : n'écris ni `Département` ni coordonnées inventées. Si la commune est explicitement nommée, propose à l'utilisateur `Adresse = <Commune>, <Pays>` et des coordonnées qu'il valide.
+- Signale à l'utilisateur, au moment de la validation (étape 6), le lieu retenu et la phrase de la vidéo qui le justifie.
 
 ## 4. Transcription brute
 
@@ -132,7 +151,7 @@ pathlib.Path('page.wiki').write_text(page, encoding='utf-8')
 "
 ```
 
-Puis prévisualise `page.wiki` avec `python3 ${CLAUDE_PLUGIN_ROOT}/skills/conventions/scripts/preview.py` (skill `conventions`) et montre à l'utilisateur : le modèle rempli, le plan de l'article (titres), le nombre de mots du corps, et le chemin du fichier complet. Signale les noms propres corrigés dont tu n'es pas sûr.
+Puis prévisualise `page.wiki` avec `python3 ${CLAUDE_PLUGIN_ROOT}/skills/conventions/scripts/preview.py` (skill `conventions`) et montre à l'utilisateur : le modèle rempli, le lieu retenu et sa justification (ou « vidéo non située »), le plan de l'article (titres), le nombre de mots du corps, et le chemin du fichier complet. Signale les noms propres corrigés dont tu n'es pas sûr.
 
 ## 7. Publier (après accord explicite)
 

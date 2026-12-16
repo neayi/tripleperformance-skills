@@ -2,6 +2,13 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage [sémantique](https://semver.org/lang/fr/).
 
+## 0.3.4 - 2026-12-16
+
+### Ajouté
+
+- `video-youtube` : géolocalisation des vidéos explicitement situées (`Département`, `Adresse` et désormais `Coordonnées GPS` du modèle Vidéo), avec les cas département seul et hors de France.
+- `conventions` : script `commune.py` qui donne département, adresse et coordonnées GPS d'une commune française (geo.api.gouv.fr).
+
 ## 0.3.3 - 2026-12-04
 
 ### Ajouté
