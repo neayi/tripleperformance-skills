@@ -9,6 +9,10 @@ Règles issues de l'outil de traduction automatique de Triple Performance (`gpt_
 - **Ordre et nombre des paramètres** : inchangés. Ne supprime pas un paramètre vide, n'en ajoute pas.
 - **Valeurs** : traduites, sauf celles de la liste ci-dessous.
 
+## Libellés affichés par les modèles
+
+Les titres et libellés qu'un modèle écrit lui-même (« Leviers testés », « Facteurs : »…) ne viennent pas de la page : ils passent par des modèles `{{Translation for <clé anglaise>}}`, définis sur chaque wiki (`{{Translation for|s=<singulier>|p=<pluriel>|…}}`, `Catégorie:Translation templates`). Un libellé resté en français dans une page traduite vient donc du modèle, pas de la traduction : ne touche pas à la page, signale-le. La correction se fait sur le wiki, avec l'accord de l'utilisateur : remplacer le texte en dur par `{{Translation for …}}` dans le modèle de chaque wiki, puis créer le modèle `Translation for …` dans chaque langue. Les modèles encore en français sur un wiki sont rangés dans `Category:Needs translating`.
+
 ## Paramètres dont la valeur reste identique
 
 Noms comparés sans tenir compte de la casse, des accents ni des espaces autour :

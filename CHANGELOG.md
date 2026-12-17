@@ -2,6 +2,13 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage [sémantique](https://semver.org/lang/fr/).
 
+## 0.3.5 - 2026-12-17
+
+### Modifié
+
+- `conventions`, `nouvel-article` : garder les mots-clés sans page sur le wiki (pas de lien rouge à l'affichage, lien sémantique prêt pour une page future), même si `preview.py` les signale.
+- `traduction` : un libellé resté en français dans une page traduite vient du modèle (`Translation for …`), pas de la page.
+
 ## 0.3.4 - 2026-12-16
 
 ### Ajouté

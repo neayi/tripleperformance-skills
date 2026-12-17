@@ -27,4 +27,4 @@ Le formulaire Page Forms d'un modèle (`Formulaire:<Nom>`) liste ses champs dans
 | Expérimentation | `Formulaire:Expérimentation` (ajoute aussi le modèle `Terrain d'expérimentation`) | hors `Catégorie:Modèles de catégories` |
 | Event | `Formulaire:Événement` | hors `Catégorie:Modèles de catégories` |
 
-Règles communes : `Mots-clés` et `Programme` séparés par des virgules ; `Glyph` plutôt que `Icone` ; `Tag 0`, `Tag 1`… sont obsolètes (utiliser `Mots-clés`).
+Règles communes : `Mots-clés` et `Programme` séparés par des virgules ; un mot-clé n'a pas besoin d'avoir sa page sur le wiki : il ne s'affiche jamais en lien rouge et crée le lien sémantique le jour où la page est créée, donc ne retire pas un mot-clé pertinent parce que `preview.py` le signale en lien rouge ; `Glyph` plutôt que `Icone` ; `Tag 0`, `Tag 1`… sont obsolètes (utiliser `Mots-clés`).

@@ -92,7 +92,7 @@ Le titre suit des règles propres à chaque type de page (nom d'action pour un r
    python3 ${CLAUDE_SKILL_DIR}/scripts/preview.py tp-travail/<sujet>/page.wiki --title "<Titre de la page>" [--lang en]
    ```
 
-   Il signale les erreurs de références (`<ref>` sans contenu, doublons), les erreurs de modèles ou de parser functions, les liens rouges et les avertissements de l'analyseur (code de sortie 1). Corrige-les avant de montrer le résultat, ou explique à l'utilisateur pourquoi un lien rouge est volontaire. `--html apercu.html` enregistre le rendu pour qu'il puisse l'ouvrir dans un navigateur.
+   Il signale les erreurs de références (`<ref>` sans contenu, doublons), les erreurs de modèles ou de parser functions, les liens rouges et les avertissements de l'analyseur (code de sortie 1). Corrige-les avant de montrer le résultat, ou explique à l'utilisateur pourquoi un lien rouge est volontaire. Les liens rouges qui viennent du paramètre `Mots-clés` du modèle ne sont pas des erreurs : sur la page publiée, les mots-clés ne s'affichent pas en lien rouge, et un mot-clé sans page prépare le lien sémantique vers une page future. Garde-les. `--html apercu.html` enregistre le rendu pour qu'il puisse l'ouvrir dans un navigateur.
 4. **Montrer et faire valider.** Pour une page nouvelle, montre le wikitext (ou un résumé structuré s'il est long, avec le chemin du fichier). Pour une page existante, montre `diff -u ancien.wiki nouveau.wiki`. Attends un accord explicite.
 5. **Résumé de modification** en français, précis, avec `--summary` (ex. « Création de la page à partir du compte rendu d'essai 2024 de la Chambre d'agriculture »).
 6. **Jamais de suppression ni de renommage** sans demande explicite de l'utilisateur.
